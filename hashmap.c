@@ -73,7 +73,7 @@ Pair * searchMap(HashMap * map,  char * key) {
     if(map == NULL || key == NULL) return NULL;
     long indice = hash(key, map->capacity);
     while(map->buckets[indice] != NULL){
-        if(map->buckets[indice]->key != NULL && strcmp(map->buckets[indice]->key, key) == 0){
+        if(map->buckets[indice]->key != NULL && is_qual(map->buckets[indice]->key, key)){
             map->current = indice;
             return map->buckets[indice];
         }
