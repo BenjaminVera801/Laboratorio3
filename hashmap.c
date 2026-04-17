@@ -70,8 +70,15 @@ void insertMap(HashMap * map, char * key, void * value) {
 // Recuerde actualizar el índice current a la posición encontrada. Recuerde que el arreglo es circular.
 
 Pair * searchMap(HashMap * map,  char * key) {   
-
-
+    if(map == NULL || key == NULL) return NULL;
+    long indice = hash(key, map->capacity);
+    while(map->buckets[indice] != NULL){
+        if(map->buckets[indice]->key != NULL && strcmp(map->buckets[indice]->key, key) == 0){
+            map->current = indice;
+            return map->buckets[indice];
+        }
+        indice = (indice + 1) % map->capacity;
+    }
     return NULL;
 }
 
@@ -114,8 +121,8 @@ Pair * nextMap(HashMap * map) {
 
 void enlarge(HashMap * map) {
     enlarge_called = 1; //no borrar (testing purposes)
-
-
+    
+    
 }
 
 
