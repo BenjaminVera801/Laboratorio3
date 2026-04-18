@@ -31,3 +31,16 @@ Sat Apr 18 06:44:34 PM UTC 2026:
  tests:  4|5
 total_score: 15/60
 6b2378e
+Sat Apr 18 06:54:06 PM UTC 2026: 
+ hashmap.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘insertMap’:
+hashmap.c:73:43: error: ‘return’ with a value, in function returning void [-Wreturn-mismatch]
+   73 |     if(map == NULL || key == NULL) return NULL;
+      |                                           ^~~~
+hashmap.c:72:6: note: declared here
+   72 | void insertMap(HashMap * map, char * key, void * value) {
+      |      ^~~~~~~~~
+9d343fb
