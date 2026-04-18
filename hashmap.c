@@ -70,7 +70,7 @@ HashMap * createMap(long capacity) {
 // No inserte claves repetidas. Recuerde que el arreglo es circular. Recuerde actualizar la variable size.
 
 void insertMap(HashMap * map, char * key, void * value) {
-    if(map == NULL || key == NULL) return NULL;
+    if(map == NULL || key == NULL) return;
     long indice = hash(key, map->capacity);
     while(map->buckets[indice] != NULL && map->buckets[indice]->key != NULL){
         if(is_equal(map->buckets[indice]->key, key)) return;
@@ -89,7 +89,7 @@ void insertMap(HashMap * map, char * key, void * value) {
 // Recuerde actualizar el índice current a la posición encontrada. Recuerde que el arreglo es circular.
 
 Pair * searchMap(HashMap * map,  char * key) {   
-    if(map == NULL || key == NULL) return;
+    if(map == NULL || key == NULL) return NULL;
     long indice = hash(key, map->capacity);
     while(map->buckets[indice] != NULL){
         if(map->buckets[indice]->key != NULL && is_equal(map->buckets[indice]->key, key)){
