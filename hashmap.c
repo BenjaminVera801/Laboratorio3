@@ -77,6 +77,7 @@ void insertMap(HashMap * map, char * key, void * value) {
         indice = (indice + 1) % map->capacity;
     }
     if(map->buckets[indice] != NULL) free(map->buckets[indice]);
+    map->buckets[indice] = createPair(key, value);
     map->size++;
     map->current = indice;
 }
