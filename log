@@ -76,3 +76,14 @@ Sat Apr 18 07:00:59 PM UTC 2026:
  tests:  8|3
 total_score: 30/60
 fb02983
+Sat Apr 18 07:12:37 PM UTC 2026: 
+ hashmap.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘eraseMap’:
+hashmap.c:114:16: error: ‘HashMap’ {aka ‘struct HashMap’} has no member named ‘buctets’; did you mean ‘buckets’?
+  114 |     while(map->buctets[indice] != NULL){
+      |                ^~~~~~~
+      |                buckets
+70e736d
