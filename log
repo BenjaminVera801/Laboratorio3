@@ -121,3 +121,9 @@ hashmap.c:144:25: error: ‘HashMap’ {aka ‘struct HashMap’} has no member 
       |                         ^~~~~~~
       |                         buckets
 ecbb098
+Sat Apr 18 07:40:16 PM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests:  16|1
+total_score: 50/60
+dd5d013
