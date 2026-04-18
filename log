@@ -157,3 +157,9 @@ hashmap.c:162:6: note: declared here
   162 | void enlarge(HashMap * map) {
       |      ^~~~~~~
 fb70e22
+Sat Apr 18 08:12:39 PM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests:  17|0
+total_score: 60/60
+9a098a1
