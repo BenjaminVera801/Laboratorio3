@@ -175,7 +175,7 @@ void enlarge(HashMap * map) {
     map->size = 0;
     for(long i = 0; i < oldC; i++){
         if(oldB[i] != NULL){
-            if(oldB[i]->key != NULL) insertMap(map, oldB[i]->key, oldB->value);
+            if(oldB[i]->key != NULL) insertMap(map, oldB[i]->key, oldB[i]->value);
             free(oldB[i]);
         }
     }
