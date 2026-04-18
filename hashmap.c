@@ -160,12 +160,24 @@ Pair * nextMap(HashMap * map) {
 //   e - Inserte los elementos válidos del arreglo old_buckets en el mapa (use la función insertMap que ya implementó).
 
 void enlarge(HashMap * map) {
+    if(map == NULL) return NULL;
     enlarge_called = 1; //no borrar (testing purposes)
+    Pair **oldB = map->buckets;
+    long oldC = map->capacity;
+    map->capacity = map->capacity * 2;
+    map->buckets = (Pair **) calloc(map->capacity, sizeof(Pair *));
+    if(map->buckets == NULL){
+        map->buckets = oldB;
+        map->capacity = oldC;
+        return;
+    }
     
-    
+    map->size = 0;
+    for(long i = 0; i < oldC; i++){
+        if(oldB[i] != NULL){
+            if(oldB[i]->key != NULL) insertMap(map, oldB[i]->key, oldB->value);
+            free(oldB[i]);
+        }
+    }
+    free(oldB);
 }
-
-
-
-
-
