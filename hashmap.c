@@ -111,7 +111,7 @@ Pair * searchMap(HashMap * map,  char * key) {
 void eraseMap(HashMap * map,  char * key) {
     if(map == NULL || key == NULL) return;
     long indice = hash(key, map->capacity);
-    while(map->buctets[indice] != NULL){
+    while(map->buckets[indice] != NULL){
         if(is_equal(map->buckets[indice]->key, key)){
             map->buckets[indice]->key = NULL;
             map->size--;
